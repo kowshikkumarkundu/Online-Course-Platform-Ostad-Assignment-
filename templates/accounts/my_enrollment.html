@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}enrolled{% endblock title %}
+{% block content %}
+    <h1 class='container'> Welcome to your course </h1>
+    <form method='POST' action= '{% url 'user_signout' %}'>
+        {% csrf_token %}
+        <button type='submit' class='btn btn-primary'>Logout</button>
+    </form>
+    <a href="{% url 'change_password' %}" class='btn btn-warning'>Change Password</a>
+{% endblock content %}

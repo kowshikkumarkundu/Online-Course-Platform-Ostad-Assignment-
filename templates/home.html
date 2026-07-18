@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock title %}
+{% block content %}
+    <div class="d-flex flex-column vh-100 justify-content-center align-items-center">
+        <h2 class='mb-3'>Welcome to Online Course Platform</h2>
+    <div class="">
+        <a href="{% url 'student_register' %}" class='btn btn-primary'>Register</a>
+        <a href="{% url 'user_signin'%}" class='btn btn-primary'>Login</a>
+        <a href="{% url 'all_queries' %}">See all Query Output</a>
+    </div>
+    </div>
+{% endblock content %}

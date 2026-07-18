@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block titiel %}all queries{% endblock titiel %}
+{% block content %}
+<h2 class='container mt-3'>Teacher details with their courses</h2>
+<div class="container d-flex justify-content-start gap-3 mt-4">
+    {% for course in courses %}
+    <div class="card-body ">
+        <div class="card p-2">
+            <h5 class="card-title">Course Name:{{course.title}}</h5>
+            <h6 class="card-subtitle mb-2 text-body-secondary">Teacher: {{course.instructor.name}}</h6>
+            <h6 class="card-subtitle mb-2 text-body-secondary">Experties: {{course.instructor.expertise}}</h6>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% comment %} Fetch all students with their enrolled courses using prefetch_related {% endcomment %}
+<h2 class='container mt-3'>All Students with their Courses</h2>
+<div class="container d-flex justify-content-start gap-3 mt-4">
+    {% for student in students %}
+    <div class="card-body ">
+        <div class="card p-2">
+            <h5 class="card-title">Student Name:{{student.user.username}}</h5>
+            <h6 class="card-subtitle mb-2 text-body-secondary">
+        {% for enrollment in student.enrollment_set.all %}
+            <p>
+                <strong>Course:</strong> {{ enrollment.course.title }}
+            </p>
+
+            <p>
+                <strong>Enrolled Date:</strong> {{ enrollment.enrolled_on }}
+            </p>
+        {% empty %}
+            <p>No courses enrolled.</p>
+        {% endfor %}
+            </h6>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<h2  class='container mt-3'>All Courses</h2>
+<div class="container d-flex justify-content-start gap-3">
+{% for course in courses %}
+    <div class="card mb-3 p-3">
+        <h3>{{ course.title }}</h3>
+        <p>Instructor : {{ course.instructor.name }}</p>
+        <p>Average Rating :
+            {{ course.average_rating|floatformat:1|default:"No Rating" }}
+        </p>
+        <p>Total Enrollments :
+            {{ course.total_enrollments }}
+        </p>
+    </div>
+{% endfor %}
+</div>
+<h2 class="container mt-4">Top 5 Highest Rated Courses</h2>
+
+<div class="container d-flex gap-3 flex-wrap">
+
+{% for course in top_courses %}
+
+<div class="card p-3">
+
+    <h4>{{ course.title }}</h4>
+
+    <p>Average Rating : {{ course.average_rating }}</p>
+
+</div>
+
+{% endfor %}
+</div>
+
+<h2 class="container mt-4">
+Students Enrolled in More Than 3 Courses
+</h2>
+
+<div class="container">
+
+{% for student in students_more_than_3 %}
+
+<div class="card p-2 mb-2">
+
+    <p>Student ID : {{ student.0 }}</p>
+
+    <p>Total Courses : {{ student.1 }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+{% endblock content %}
+

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}signup{% endblock title %}
+{% block content %}
+<div class="container d-flex flex-column justify-content-center align-items-center vh-100">
+    <h1>Register:</h1>
+    <div class='mt-5'>
+        <form method='POST'>
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type='submit' class='btn btn-primary'>Register</button>
+        </form>
+    </div>
+</div>
+{% endblock content %}
